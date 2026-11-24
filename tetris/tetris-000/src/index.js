@@ -2,7 +2,7 @@ import { emitKeypressEvents } from 'node:readline';
 import { BOARD_WIDTH, BOARD_HEIGHT, render } from './display.js';
 import { movePiece, rotatePiece } from './movement.js';
 import { createBag, spawnPiece } from './pieces.js';
-import { fall, GRAVITY_MS } from './gravity.js';
+import { fall, hardDrop, GRAVITY_MS } from './gravity.js';
 
 const { stdin, stdout } = process;
 
@@ -14,7 +14,7 @@ if (!stdin.isTTY || !stdout.isTTY) {
   let activePiece = spawnPiece(bag.next(), BOARD_WIDTH);
   const board = Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(null));
   const stats = { score: 0, lines: 0 };
-  const draw = () => stdout.write(`\x1b[H${render(activePiece, board, stats)}`);
+  const draw = () => stdout.write(`\x1b[H${render(activePiece, board, stats, bag.peek())}`);
   const wasRaw = stdin.isRaw;
   let closed = false;
   const gravity = setInterval(() => {
@@ -40,7 +40,8 @@ if (!stdin.isTTY || !stdout.isTTY) {
   stdin.on('keypress', (_text, key) => {
     if (key.ctrl && key.name === 'c') process.exit(0);
     if (!activePiece) return;
-    if (key.name === 'down') activePiece = fall(board, activePiece, bag, stats);
+    if (key.name === 'space') activePiece = hardDrop(board, activePiece, bag, stats);
+    else if (key.name === 'down') activePiece = fall(board, activePiece, bag, stats);
     else if (key.name === 'left') activePiece = movePiece(board, activePiece, -1);
     else if (key.name === 'right') activePiece = movePiece(board, activePiece, 1);
     else if (key.name === 'up') activePiece = rotatePiece(board, activePiece);

@@ -14,7 +14,7 @@ export const PIECE_TYPES = Object.freeze(Object.keys(SHAPES));
 export function createBag(random = Math.random) {
   let pieces = [];
   return {
-    next() {
+    peek() {
       if (pieces.length === 0) {
         pieces = [...PIECE_TYPES];
         for (let i = pieces.length - 1; i > 0; i--) {
@@ -22,7 +22,12 @@ export function createBag(random = Math.random) {
           [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
         }
       }
-      return pieces.pop();
+      return pieces.at(-1);
+    },
+    next() {
+      const type = this.peek();
+      pieces.pop();
+      return type;
     },
   };
 }

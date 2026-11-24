@@ -1,9 +1,9 @@
-import { pieceCells } from './pieces.js';
+import { pieceCells, SHAPES } from './pieces.js';
 
 export const BOARD_WIDTH = 10;
 export const BOARD_HEIGHT = 20;
 
-export function render(activePiece = null, board = null, stats = { score: 0, lines: 0 }) {
+export function render(activePiece = null, board = null, stats = { score: 0, lines: 0 }, nextType = null) {
   const border = `+${'-'.repeat(BOARD_WIDTH * 2)}+`;
   const cells = Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill('  '));
   if (board) {
@@ -16,11 +16,19 @@ export function render(activePiece = null, board = null, stats = { score: 0, lin
       if (y >= 0 && y < BOARD_HEIGHT && x >= 0 && x < BOARD_WIDTH) cells[y][x] = '[]';
     }
   }
+  const sidebar = [` Lines: ${stats.lines}`, '', nextType ? ` Next: ${nextType}` : ''];
+  if (nextType) {
+    for (let y = 0; y < 2; y++) {
+      sidebar[3 + y] = ' ' + Array.from({ length: 4 }, (_, x) =>
+        SHAPES[nextType].some(([cx, cy]) => cx === x && cy === y) ? '[]' : '  '
+      ).join('');
+    }
+  }
   return [
     `Tetris  Score: ${stats.score}`,
     border,
-    ...cells.map((row, y) => `|${row.join('')}|${y === 0 ? ` Lines: ${stats.lines}` : ''}`),
+    ...cells.map((row, y) => `|${row.join('')}|${sidebar[y] ?? ''}`),
     border,
-    '←→ ↑turn ↓drop ^C:quit',
+    '←→ ↑turn ↓drop Spc:hard ^C:quit',
   ].join('\n');
 }
