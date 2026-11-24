@@ -1,0 +1,2 @@
+PASS: real 40x24 PTY; movement, rotation, soft/hard drops, row clear, pause (held over a gravity interval), game over, restart, Ctrl+C, and terminal restoration.
+Automated suite: 36/36 passed.
