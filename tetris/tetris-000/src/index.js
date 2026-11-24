@@ -1,8 +1,7 @@
 import { emitKeypressEvents } from 'node:readline';
 import { BOARD_WIDTH, BOARD_HEIGHT, render } from './display.js';
-import { movePiece, rotatePiece } from './movement.js';
+import { applyAction, gravityDelay } from './gameplay.js';
 import { createBag, spawnPiece } from './pieces.js';
-import { fall, hardDrop, GRAVITY_MS } from './gravity.js';
 
 const { stdin, stdout } = process;
 
@@ -11,21 +10,29 @@ if (!stdin.isTTY || !stdout.isTTY) {
   process.exitCode = 1;
 } else {
   const bag = createBag();
-  let activePiece = spawnPiece(bag.next(), BOARD_WIDTH);
+  const activePiece = spawnPiece(bag.next(), BOARD_WIDTH);
   const board = Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(null));
   const stats = { score: 0, lines: 0 };
-  const draw = () => stdout.write(`\x1b[H${render(activePiece, board, stats, bag.peek())}`);
+  const state = { activePiece, board, stats, bag, paused: false };
+  const draw = () => stdout.write(`\x1b[H${render(state.activePiece, board, stats, bag.peek(), state.paused)}`);
   const wasRaw = stdin.isRaw;
   let closed = false;
-  const gravity = setInterval(() => {
-    activePiece = fall(board, activePiece, bag, stats);
-    draw();
-  }, GRAVITY_MS);
+  let gravity;
+  function scheduleGravity() {
+    clearTimeout(gravity);
+    if (closed || state.paused) return;
+    gravity = setTimeout(() => {
+      applyAction(state, 'tick');
+      draw();
+      scheduleGravity();
+    }, gravityDelay(stats.lines));
+  }
+  scheduleGravity();
 
   function quit() {
     if (closed) return;
     closed = true;
-    clearInterval(gravity);
+    clearTimeout(gravity);
     stdin.setRawMode(wasRaw);
     stdin.pause();
     stdout.write('\x1b[?25h\x1b[?1049l');
@@ -39,13 +46,10 @@ if (!stdin.isTTY || !stdout.isTTY) {
   emitKeypressEvents(stdin);
   stdin.on('keypress', (_text, key) => {
     if (key.ctrl && key.name === 'c') process.exit(0);
-    if (!activePiece) return;
-    if (key.name === 'space') activePiece = hardDrop(board, activePiece, bag, stats);
-    else if (key.name === 'down') activePiece = fall(board, activePiece, bag, stats);
-    else if (key.name === 'left') activePiece = movePiece(board, activePiece, -1);
-    else if (key.name === 'right') activePiece = movePiece(board, activePiece, 1);
-    else if (key.name === 'up') activePiece = rotatePiece(board, activePiece);
-    else return;
+    if (!['p', 'space', 'down', 'left', 'right', 'up'].includes(key.name)) return;
+    const previousDelay = gravityDelay(stats.lines);
+    applyAction(state, key.name);
+    if (key.name === 'p' || gravityDelay(stats.lines) !== previousDelay) scheduleGravity();
     draw();
   });
 
