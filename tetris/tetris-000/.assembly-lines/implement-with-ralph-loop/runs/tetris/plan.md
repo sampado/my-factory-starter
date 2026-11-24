@@ -1,7 +1,7 @@
 # Terminal Tetris implementation plan
 
 - [x] Set up a Node.js project with `npm start` that displays an empty 10-by-20 Tetris board, borders, score, and a controls line within 24 terminal rows, and exits cleanly with Ctrl+C.
-- [ ] Add the seven tetromino shapes, randomized seven-piece bags, and a visible active piece that spawns at the top of the board; add automated tests for shape and bag behavior.
+- [x] Add the seven tetromino shapes, randomized seven-piece bags, and a visible active piece that spawns at the top of the board; add automated tests for shape and bag behavior.
 - [ ] Add left/right keyboard movement and clockwise rotation with collision checks against the board edges and settled blocks; show the controls and test legal and blocked moves.
 - [ ] Add timed gravity, soft drop, piece locking, and automatic spawning of the next piece so that a continuous game can be played; test falling and locking behavior.
 - [ ] Add completed-row clearing, score updates, and a cleared-line counter displayed alongside the board without exceeding 24 rows; test single and simultaneous row clears.
