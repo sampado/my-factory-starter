@@ -1,7 +1,6 @@
 import { emitKeypressEvents } from 'node:readline';
 import { BOARD_WIDTH, BOARD_HEIGHT, render } from './display.js';
-import { applyAction, gravityDelay } from './gameplay.js';
-import { createBag, spawnPiece } from './pieces.js';
+import { applyAction, createGame, gravityDelay } from './gameplay.js';
 
 const { stdin, stdout } = process;
 
@@ -9,23 +8,19 @@ if (!stdin.isTTY || !stdout.isTTY) {
   console.error('Tetris needs an interactive terminal. Run npm start in a terminal.');
   process.exitCode = 1;
 } else {
-  const bag = createBag();
-  const activePiece = spawnPiece(bag.next(), BOARD_WIDTH);
-  const board = Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(null));
-  const stats = { score: 0, lines: 0 };
-  const state = { activePiece, board, stats, bag, paused: false };
-  const draw = () => stdout.write(`\x1b[H${render(state.activePiece, board, stats, bag.peek(), state.paused)}`);
+  const state = createGame(BOARD_WIDTH, BOARD_HEIGHT);
+  const draw = () => stdout.write(`\x1b[H${render(state.activePiece, state.board, state.stats, state.bag.peek(), state.paused, state.gameOver)}`);
   const wasRaw = stdin.isRaw;
   let closed = false;
   let gravity;
   function scheduleGravity() {
     clearTimeout(gravity);
-    if (closed || state.paused) return;
+    if (closed || state.paused || state.gameOver) return;
     gravity = setTimeout(() => {
       applyAction(state, 'tick');
       draw();
       scheduleGravity();
-    }, gravityDelay(stats.lines));
+    }, gravityDelay(state.stats.lines));
   }
   scheduleGravity();
 
@@ -46,10 +41,10 @@ if (!stdin.isTTY || !stdout.isTTY) {
   emitKeypressEvents(stdin);
   stdin.on('keypress', (_text, key) => {
     if (key.ctrl && key.name === 'c') process.exit(0);
-    if (!['p', 'space', 'down', 'left', 'right', 'up'].includes(key.name)) return;
-    const previousDelay = gravityDelay(stats.lines);
+    if (!['r', 'p', 'space', 'down', 'left', 'right', 'up'].includes(key.name)) return;
+    const previousDelay = gravityDelay(state.stats.lines);
     applyAction(state, key.name);
-    if (key.name === 'p' || gravityDelay(stats.lines) !== previousDelay) scheduleGravity();
+    if (['p', 'r'].includes(key.name) || state.gameOver || gravityDelay(state.stats.lines) !== previousDelay) scheduleGravity();
     draw();
   });
 

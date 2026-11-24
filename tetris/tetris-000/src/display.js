@@ -4,7 +4,7 @@ import { levelForLines } from './gameplay.js';
 export const BOARD_WIDTH = 10;
 export const BOARD_HEIGHT = 20;
 
-export function render(activePiece = null, board = null, stats = { score: 0, lines: 0 }, nextType = null, paused = false) {
+export function render(activePiece = null, board = null, stats = { score: 0, lines: 0 }, nextType = null, paused = false, gameOver = false) {
   const border = `+${'-'.repeat(BOARD_WIDTH * 2)}+`;
   const cells = Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill('  '));
   if (board) {
@@ -26,8 +26,9 @@ export function render(activePiece = null, board = null, stats = { score: 0, lin
     }
   }
   sidebar[6] = ` Lv: ${levelForLines(stats.lines)}`;
-  sidebar[7] = paused ? ' PAUSED' : '       ';
+  sidebar[7] = gameOver ? 'GAME OVER' : paused ? ' PAUSED  ' : '         ';
   sidebar[8] = ' P:pause';
+  sidebar[9] = ' R:reset';
   return [
     `Tetris  Score: ${stats.score}`,
     border,
