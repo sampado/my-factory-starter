@@ -21,6 +21,6 @@ export function render(activePiece = null, board = null) {
     border,
     ...cells.map((row) => `|${row.join('')}|`),
     border,
-    '←→ ↑turn Ctrl+C: quit',
+    '←→ ↑turn ↓drop ^C:quit',
   ].join('\n');
 }

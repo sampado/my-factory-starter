@@ -15,6 +15,7 @@ test('score, borders, and controls fit in 24 terminal rows', () => {
   const lines = render().split('\n');
   assert.equal(lines.length, 24);
   assert.match(lines[0], /Score: 0/);
-  assert.match(lines[23], /Ctrl\+C: quit/);
+  assert.match(lines[23], /\^C:quit/);
+  assert.match(lines[23], /↓drop/);
   assert.ok(lines.every((line) => line.length <= 22));
 });
