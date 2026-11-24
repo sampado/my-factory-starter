@@ -1,0 +1,44 @@
+
+> terminal-tetris@0.1.0 test
+> node --test
+
+✔ empty board is ten cells wide and twenty rows tall (0.763042ms)
+✔ score, borders, and controls fit in 24 terminal rows (0.166125ms)
+✔ tick: blocked next spawn ends play without overwriting settled blocks (1.041708ms)
+✔ down: blocked next spawn ends play without overwriting settled blocks (0.172708ms)
+✔ space: blocked next spawn ends play without overwriting settled blocks (0.154917ms)
+✔ restart resets board, score, lines, level, pause, loss and piece bag (0.159833ms)
+✔ game-over message and restart key stay within 24 rows (0.239417ms)
+✔ levels advance every ten lines and gravity speeds up to a safe floor (0.416792ms)
+✔ a row clear advances the level and gravity speed (0.344625ms)
+✔ pause freezes ticks, movement, rotation and drops; resume permits play (0.462083ms)
+✔ level and pause status fit within the existing 24 rows (0.23425ms)
+✔ a gravity tick or soft drop advances one row without settling (1.382167ms)
+✔ falling reaches the floor, locks exactly four cells, and spawns the next piece (0.198791ms)
+✔ a piece locks on settled blocks without overwriting them (0.102959ms)
+✔ blocked spawning stops further falls without corrupting settled cells (0.140167ms)
+✔ hard drop lands on the floor and immediately spawns exactly one piece (0.872542ms)
+✔ hard drop stops above a stack without overwriting it (0.132375ms)
+✔ hard drop clears rows and updates stats, including when already grounded (0.245958ms)
+✔ peek is stable and matches the next draw across bag boundaries (0.153958ms)
+✔ each preview shows four cells within the 24-row display (0.39075ms)
+✔ no completed rows leaves board and totals unchanged (1.00575ms)
+✔ locking clears 1 rows simultaneously and updates cumulative totals (0.783958ms)
+✔ locking clears 2 rows simultaneously and updates cumulative totals (0.268958ms)
+✔ locking clears 3 rows simultaneously and updates cumulative totals (0.175375ms)
+✔ locking clears 4 rows simultaneously and updates cumulative totals (0.167417ms)
+✔ horizontal movement stops at walls and settled blocks (0.567125ms)
+✔ clockwise rotation preserves four cells and returns after four turns (1.6365ms)
+✔ rotation is rejected at walls, floor, and settled blocks without mutation (0.259542ms)
+✔ all seven tetrominoes contain four distinct, edge-connected cells (0.889917ms)
+✔ each consecutive bag contains each type exactly once (1.157875ms)
+✔ bag shuffling uses the supplied random source (0.202792ms)
+✔ every piece spawns centered, fully visible at the top, in a 24-row display (0.484041ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.695042
