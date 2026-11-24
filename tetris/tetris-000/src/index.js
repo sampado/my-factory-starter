@@ -1,4 +1,6 @@
-import { BOARD_WIDTH, render } from './display.js';
+import { emitKeypressEvents } from 'node:readline';
+import { BOARD_WIDTH, BOARD_HEIGHT, render } from './display.js';
+import { movePiece, rotatePiece } from './movement.js';
 import { createBag, spawnPiece } from './pieces.js';
 
 const { stdin, stdout } = process;
@@ -8,7 +10,9 @@ if (!stdin.isTTY || !stdout.isTTY) {
   process.exitCode = 1;
 } else {
   const bag = createBag();
-  const activePiece = spawnPiece(bag.next(), BOARD_WIDTH);
+  let activePiece = spawnPiece(bag.next(), BOARD_WIDTH);
+  const board = Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(null));
+  const draw = () => stdout.write(`\x1b[H${render(activePiece, board)}`);
   const wasRaw = stdin.isRaw;
   let closed = false;
 
@@ -25,9 +29,16 @@ if (!stdin.isTTY || !stdout.isTTY) {
   process.once('SIGTERM', () => process.exit(0));
   stdin.setRawMode(true);
   stdin.resume();
-  stdin.on('data', (data) => {
-    if (data.includes(3)) process.exit(0);
+  emitKeypressEvents(stdin);
+  stdin.on('keypress', (_text, key) => {
+    if (key.ctrl && key.name === 'c') process.exit(0);
+    if (key.name === 'left') activePiece = movePiece(board, activePiece, -1);
+    else if (key.name === 'right') activePiece = movePiece(board, activePiece, 1);
+    else if (key.name === 'up') activePiece = rotatePiece(board, activePiece);
+    else return;
+    draw();
   });
 
-  stdout.write(`\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H${render(activePiece)}`);
+  stdout.write('\x1b[?1049h\x1b[?25l\x1b[2J');
+  draw();
 }

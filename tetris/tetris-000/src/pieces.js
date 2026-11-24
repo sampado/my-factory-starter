@@ -33,5 +33,10 @@ export function spawnPiece(type, boardWidth = 10) {
 }
 
 export function pieceCells(piece) {
-  return SHAPES[piece.type].map(([x, y]) => [piece.x + x, piece.y + y]);
+  let cells = SHAPES[piece.type];
+  for (let turn = 0; turn < (piece.rotation ?? 0); turn++) {
+    const height = Math.max(...cells.map(([, y]) => y)) + 1;
+    cells = cells.map(([x, y]) => [height - 1 - y, x]);
+  }
+  return cells.map(([x, y]) => [piece.x + x, piece.y + y]);
 }
