@@ -8,5 +8,5 @@
 - [x] Add hard drop and a next-piece preview within the existing display height; document the keys in the controls and test hard-drop placement.
 - [x] Add levels that increase gravity speed as lines are cleared, display the current level, and add pause/resume that freezes gameplay; test progression and paused state behavior.
 - [x] Add game-over detection when pieces cannot spawn, an in-place game-over message, and a restart key that resets the game; test loss and restart behavior.
-- [ ] Harden terminal handling with clean quit and terminal restoration, graceful non-interactive or undersized-terminal handling, and resize support; verify the entire display including game-over messages stays within 24 terminal rows.
+- [x] Harden terminal handling with clean quit and terminal restoration, graceful non-interactive or undersized-terminal handling, and resize support; verify the entire display including game-over messages stays within 24 terminal rows.
 - [ ] Document installation, `npm start`, controls, scoring, and terminal requirements, and run automated tests plus an interactive smoke test covering movement, rotation, drops, row clears, pause, game over, restart, and exit.
