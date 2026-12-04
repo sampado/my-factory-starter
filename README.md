@@ -10,21 +10,22 @@ Fork it to start building your factory.
 ## What you're building
 
 - **Your fork is your factory.** Keep its name, `my-factory-starter`,
-  or give it any name you like. Your capstone project comes later, in a
-  folder of its own inside your fork.
+or give it any name you like. Your capstone project comes later, in a
+folder of its own inside your fork.
 - **The homeworks grow a factory**: a program that turns a written spec
-  into working software by running coding agents. Over eight homeworks
-  it learns to automate (turn a seed into working software, one task at
-  a time), compose (configured machines, explicit routes, runs and targets) and
-  operate (parallel work you can watch live and steer).
+into working software by running coding agents. Over eight homeworks
+it learns to automate (turn a seed into working software, one task at
+a time), compose (configured machines, explicit routes, runs and targets) and
+operate (parallel work you can watch live and steer).
 - **Your factory learns on Tetris first.** The homeworks build Tetris,
-  in `tetris/`, as a practice target everyone shares. Your capstone
-  comes later.
+in `tetris/`, as a practice target everyone shares. Your capstone
+comes later.
 
 Each homework follows the same loop:
 
 1. **Fetch**: your coding agent downloads one homework into `factory/spec/`.
 2. **Build**: make its feature files pass. They are your acceptance tests.
+
    You choose the language, libraries and design.
 3. **Repeat**: fetch again. Your step definitions carry forward.
 
@@ -38,15 +39,19 @@ factory runs. [Other setups](#other-setups) work too.
 
 ## Before you begin
 
-- [ ] A GitHub account.
+- [x] A GitHub account.
 - [ ] A model provider subscription or API key. We recommend a ChatGPT
-      plan that includes Codex, and this guide uses one, but other model
-      providers work too: see [Other setups](#other-setups).
+  ```
+  plan that includes Codex, and this guide uses one, but other model
+  providers work too: see [Other setups](#other-setups).
+  ```
 - [ ] With ChatGPT, device code sign-in turned on for Codex, which Pi
-      uses to sign in from a Codespace: in ChatGPT, open
-      **Settings → Security** and turn on **Enable device code
-      authorization for Codex**. On a Business or Team workspace, your
-      workspace admin turns it on under **Permissions & Roles**.
+  ```
+  uses to sign in from a Codespace: in ChatGPT, open
+  **Settings → Security** and turn on **Enable device code
+  authorization for Codex**. On a Business or Team workspace, your
+  workspace admin turns it on under **Permissions & Roles**.
+  ```
 
 You don't need to install anything on your computer.
 
@@ -57,8 +62,6 @@ You don't need to install anything on your computer.
 On GitHub, fork this repository. You can keep the name it suggests.
 
 **You should see** your fork at `github.com/<you>/my-factory-starter`.
-
-<!-- screenshot 01-fork.png: the "Create a new fork" page -->
 
 ### 2. Open and check
 
@@ -74,18 +77,12 @@ main**. The first build takes a few minutes.
 the output of `bin/doctor`. It reports Pi and Codex as installed but not
 yet signed in. Those warnings are expected: you sign in next.
 
-<!-- screenshot 02-codespace-menu.png: the Code → Codespaces menu with "Create codespace on main" -->
-<!-- screenshot 02-codespace-ready.png: VS Code in the browser, terminal showing the first bin/doctor output -->
-
 #### Sign in to the Codex extension
 
 Open **Codex** from the sidebar and click **Sign in with ChatGPT**.
 Finish signing in to ChatGPT in the browser tab it opens.
 
 **You should see** the Codex chat panel, ready for a message.
-
-<!-- screenshot 02-codex-sign-in.png: the Codex sidebar with "Sign in with ChatGPT" -->
-<!-- screenshot 02-codex-panel.png: the Codex chat panel after signing in -->
 
 #### Sign in to Pi
 
@@ -104,9 +101,6 @@ enter the one-time code. The code expires after 15 minutes. Then type
 
 If it fails after you enter the code, device code sign-in is probably
 off: check [Before you begin](#before-you-begin).
-
-<!-- screenshot 02-pi-login.png: Pi's /login provider list with "OpenAI Codex (legacy)" -->
-<!-- screenshot 02-pi-device-code.png: Pi showing the device code and link -->
 
 #### Check your tools
 
@@ -129,8 +123,6 @@ If it says an agent is not on `PATH`, rebuild the container: open the
 Command Palette and run **Codespaces: Rebuild Container**. If Pi or
 Codex isn't signed in, repeat its sign-in step.
 
-<!-- screenshot 02-doctor-ready.png: bin/doctor reporting Pi and Codex signed in and the environment ready -->
-
 ### 3. Start your coding agent
 
 Your coding agent is the Codex chat panel. It works in your Codespace's
@@ -143,8 +135,6 @@ folder, the repository root, which is where it finds its instructions
 Codex starts with Full Access: it runs commands, including `git push`,
 without asking first. Change that in the panel's permissions setting,
 or in `~/.codex/config.toml`, if you'd rather approve each one.
-
-<!-- screenshot 03-codex-panel.png: the Codex chat panel open beside the editor -->
 
 ### 4. Build tetris-000 with the reference factory
 
@@ -229,10 +219,6 @@ If you ask your agent to do this again after `tetris-000` is built, it
 tells you it's built and gives you the play command. If a run was
 interrupted, it tells you to type the same two commands to carry on.
 
-<!-- screenshot 04-reference-factory-commands.png: Codex giving the two commands -->
-<!-- screenshot 04-watch.png: the watch view with its three-row status bar -->
-<!-- screenshot 04-play.png: the Tetris running in the terminal -->
-
 ### 5. Fetch Homework 1
 
 Now talk to your coding agent. These are messages in the Codex chat
@@ -259,9 +245,6 @@ prints:
 001 WIP
 ```
 
-<!-- screenshot 05-fetch-iteration.png: Codex reporting the fetched homework -->
-<!-- screenshot 05-iteration.png: cat factory/ITERATION printing 001 WIP -->
-
 Then say:
 
 > coach me
@@ -273,12 +256,12 @@ Gherkin runner, so the homework's feature files run as your tests.
 **You should see** Codex summarise Homework 1 and ask which language
 you'd like to build your factory in.
 
-<!-- screenshot 05-coach-me.png: Codex starting to coach Homework 1 -->
-
 ## You're set up when
 
 - [ ] `bin/doctor --agent codex` reports Pi and Codex signed in, and
-      `Environment is ready for codex.`
+  ```
+  `Environment is ready for codex.`
+  ```
 - [ ] You've built `tetris/tetris-000` with the reference factory and played it, or chosen to skip it.
 - [ ] `factory/ITERATION` reads `001 WIP`.
 - [ ] `factory/spec/README.md` exists, holding Homework 1.
@@ -287,10 +270,10 @@ you'd like to build your factory in.
 ## Keep the learning loop small
 
 - Treat `factory/spec/features/` as the spec, and don't edit the
-  fetched spec.
+fetched spec.
 - Take one failing example at a time.
 - Build one homework at a time. When its suite passes, say
-  **"fetch iteration"** again.
+**"fetch iteration"** again.
 
 If you'd rather the agent build a homework for you, say
 **"implement it"** for a walkthrough and demo, or **"implement fast"**
@@ -332,36 +315,36 @@ in your shell's startup file). You're ready when `bin/doctor` reports
 
 - `factory/`: your factory source, from the first homework onward.
   - `spec/`: the current homework, with `README.md`, `FACTORY.md` and the
-    acceptance criteria in `features/`, which are also your tests.
+  acceptance criteria in `features/`, which are also your tests.
   - `ITERATION`: which homework you're on, and whether it's done.
 - `bin/factory`: a symlink to your factory's entry point, created during
-  setup after you choose a language. Run it from the repository root.
+setup after you choose a language. Run it from the repository root.
 - `tetris/spec.md`: the practice seed. It ships with the starter, and
-  the first homework supplies the same text.
+the first homework supplies the same text.
 - `tetris/tetris-000/`: the Tetris the reference factory builds in
-  step 4. Before it's built it holds only the `implement-with-ralph-loop`
-  line, in `.assembly-lines/`. The factory commits what it builds, and
-  its run folder, in this repository.
+step 4. Before it's built it holds only the `implement-with-ralph-loop`
+line, in `.assembly-lines/`. The factory commits what it builds, and
+its run folder, in this repository.
 - `tetris/tetris-001/`, `tetris/tetris-002/`: generated practice games, one
-  folder per generation. Each keeps its own plan in `.factory/plan.md`
-  through homework 4. From homework 5 a target also holds the assembly
-  lines that build it, in `.assembly-lines/<line>/`, each with its
-  machines and its runs, and a run's plan and record live in its run's
-  folder there. The factory commits only the selected target's generated
-  work, and its run folders, in this repository.
+folder per generation. Each keeps its own plan in `.factory/plan.md`
+through homework 4. From homework 5 a target also holds the assembly
+lines that build it, in `.assembly-lines/<line>/`, each with its
+machines and its runs, and a run's plan and record live in its run's
+folder there. The factory commits only the selected target's generated
+work, and its run folders, in this repository.
 - Your capstone product: a separate folder later, such as `plant-feeder/`.
 - `bin/doctor`, `bin/doctor_test.sh`: starter environment checks.
 - `bin/get-reference-factory`, `bin/get-reference-factory_test.sh`:
-  download the course's reference factory release, check it and install
-  it as `bin/reference-factory`; and the script's tests.
+download the course's reference factory release, check it and install
+it as `bin/reference-factory`; and the script's tests.
 - `bin/reference-factory`: the reference factory, installed by
-  `bin/get-reference-factory`. Git ignores it.
+`bin/get-reference-factory`. Git ignores it.
 - `tools/pi-rpc-acp/`: from homework 7 your factory runs machines as
-  ACP agents; this is the bridge that runs pi as one. The devcontainer
-  puts it on your `PATH`, and installs the ACP adapters for Claude Code
-  and Codex.
+ACP agents; this is the bridge that runs pi as one. The devcontainer
+puts it on your `PATH`, and installs the ACP adapters for Claude Code
+and Codex.
 - `.agents/skills/`: the skills `use-reference-factory`, `fetch-iteration`,
-  `set-up-factory`, `coach-me`, `implement-it` and `implement-fast`.
+`set-up-factory`, `coach-me`, `implement-it` and `implement-fast`.
 
 ### Run your first factory
 

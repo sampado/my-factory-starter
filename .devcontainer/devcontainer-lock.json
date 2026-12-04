@@ -1,0 +1,19 @@
+{
+  "features": {
+    "ghcr.io/lean-software-production/devcontainer-features/claude-code:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/lean-software-production/devcontainer-features/claude-code@sha256:b39a4faa62c9997ee3b832b28d986201b2699a24606415540a3c1b657a115255",
+      "integrity": "sha256:b39a4faa62c9997ee3b832b28d986201b2699a24606415540a3c1b657a115255"
+    },
+    "ghcr.io/lean-software-production/devcontainer-features/codex:1": {
+      "version": "1.1.0",
+      "resolved": "ghcr.io/lean-software-production/devcontainer-features/codex@sha256:bc9daf79439a46faaef7866411d4073ef4ae9687ebcc9faeed53b52120bdca2e",
+      "integrity": "sha256:bc9daf79439a46faaef7866411d4073ef4ae9687ebcc9faeed53b52120bdca2e"
+    },
+    "ghcr.io/lean-software-production/devcontainer-features/pi:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/lean-software-production/devcontainer-features/pi@sha256:eca7856e54841caca4454868cef8e4600c20d1f75247a1d3d22ea16ef2546953",
+      "integrity": "sha256:eca7856e54841caca4454868cef8e4600c20d1f75247a1d3d22ea16ef2546953"
+    }
+  }
+}
